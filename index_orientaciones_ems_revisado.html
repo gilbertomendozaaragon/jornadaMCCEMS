@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientaciones EMS | Análisis interactivo docente</title>
+  <style>
+    :root{
+      --bg:#f6f3ee;
+      --paper:#ffffff;
+      --text:#20303b;
+      --muted:#5d6a75;
+      --guinda:#7a1234;
+      --vino:#971b45;
+      --dorado:#c9a34d;
+      --verde:#1e6b63;
+      --azul:#2f6fb2;
+      --morado:#7047a9;
+      --naranja:#d97706;
+      --rosa:#c43d7b;
+      --teal:#0f766e;
+      --olivo:#6b8e23;
+      --rojo:#b42318;
+      --indigo:#4f46e5;
+      --sombra:0 18px 40px rgba(28,36,44,.10);
+      --borde:rgba(122,18,52,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,"Segoe UI",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201,163,77,.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(122,18,52,.10), transparent 24%),
+        linear-gradient(180deg,#fbfaf8 0%,#f3efe8 100%);
+    }
+    .container{width:min(1240px,calc(100% - 32px));margin:0 auto}
+    .glass{
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.55);
+      box-shadow:var(--sombra);
+      border-radius:28px;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+    .hero{padding:30px 0 18px}
+    .hero-card{
+      display:grid;
+      grid-template-columns:1.35fr .85fr;
+      gap:24px;
+      align-items:center;
+      padding:28px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(122,18,52,.08);
+      color:var(--guinda);
+      font-weight:800;
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 14px;
+      color:var(--guinda);
+      line-height:1.02;
+      font-size:clamp(2.1rem,4vw,3.7rem);
+    }
+    .lead{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:1.03rem;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius:999px;
+      padding:13px 18px;
+      font-weight:800;
+      font-size:.95rem;
+      cursor:pointer;
+      text-decoration:none;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg,var(--guinda),var(--vino));
+      box-shadow:0 12px 26px rgba(122,18,52,.20);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--guinda);
+      border:1px solid rgba(122,18,52,.12);
+    }
+    .summary-box{
+      padding:22px;
+      border-radius:24px;
+      border:1px solid var(--borde);
+      background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,244,237,.92));
+    }
+    .summary-box h3{margin:0 0 12px;color:var(--guinda)}
+    .summary-box ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      padding:10px 0 16px;
+      background:linear-gradient(180deg,rgba(246,243,238,.94),rgba(246,243,238,.78),rgba(246,243,238,0));
+      backdrop-filter:blur(8px);
+      -webkit-backdrop-filter:blur(8px);
+    }
+    .toolbar-card{
+      display:grid;
+      grid-template-columns:1.15fr .7fr .7fr .7fr auto;
+      gap:12px;
+      padding:14px;
+      border-radius:22px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(122,18,52,.09);
+      box-shadow:0 10px 24px rgba(40,45,52,.08);
+    }
+    input[type="search"],select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(122,18,52,.13);
+      background:#fff;
+      font-size:.95rem;
+      color:var(--text);
+      outline:none;
+    }
+    .count{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      color:var(--guinda);
+      white-space:nowrap;
+    }
+
+    section{padding:22px 0}
+    .section-head{margin-bottom:18px}
+    .section-head h2{
+      margin:0;
+      color:var(--guinda);
+      font-size:clamp(1.45rem,2vw,2.1rem);
+    }
+    .section-head p{
+      margin:8px 0 0;
+      max-width:900px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .grid{display:grid;gap:16px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+
+    .card{
+      padding:20px;
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--borde);
+      box-shadow:0 12px 24px rgba(36,41,48,.07);
+      transition:.22s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 34px rgba(36,41,48,.10);
+    }
+    .card h3{margin:0 0 10px;color:var(--guinda)}
+    .card p,.card li{margin:0;color:var(--muted);line-height:1.72}
+    .mini-tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(30,107,99,.10);
+      color:var(--verde);
+      font-size:.78rem;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:800;
+      border:1px solid rgba(122,18,52,.09);
+      background:rgba(122,18,52,.07);
+      color:var(--guinda);
+    }
+    .attr-number{
+      width:42px;height:42px;border-radius:14px;
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:900;margin-bottom:12px;
+      background:linear-gradient(135deg,var(--guinda),var(--vino));
+      box-shadow:0 12px 22px rgba(122,18,52,.18);
+    }
+
+    .line-card{
+      color:#fff;
+      border:none;
+      position:relative;
+      overflow:hidden;
+    }
+    .line-card h3,.line-card p{color:#fff}
+    .line-card .mini-tag{
+      background:rgba(255,255,255,.16);
+      color:#fff;
+    }
+    .line-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -30px -30px auto;
+      width:120px;height:120px;
+      border-radius:50%;
+      background:rgba(255,255,255,.10);
+    }
+    .line-1{background:linear-gradient(135deg,#2f6fb2,#173d78)}
+    .line-2{background:linear-gradient(135deg,#7047a9,#41226f)}
+    .line-3{background:linear-gradient(135deg,#c43d7b,#7f1d4e)}
+    .line-4{background:linear-gradient(135deg,#d97706,#92400e)}
+    .line-5{background:linear-gradient(135deg,#b83280,#7c2855)}
+    .line-6{background:linear-gradient(135deg,#0f766e,#115e59)}
+    .line-7{background:linear-gradient(135deg,#6b8e23,#415816)}
+    .line-8{background:linear-gradient(135deg,#e11d48,#9f1239)}
+    .line-9{background:linear-gradient(135deg,#ea580c,#9a3412)}
+    .line-10{background:linear-gradient(135deg,#4f46e5,#312e81)}
+
+    .line-bullets{
+      margin-top:12px;
+      padding-left:18px;
+      opacity:.98;
+    }
+    .line-bullets li{color:#fff;line-height:1.65;margin-bottom:4px}
+
+    .tabs{
+      display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px
+    }
+    .tab{
+      border:1px solid rgba(122,18,52,.14);
+      background:#fff;
+      color:var(--guinda);
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .tab.active{
+      background:linear-gradient(135deg,var(--guinda),var(--vino));
+      color:#fff;
+      box-shadow:0 12px 22px rgba(122,18,52,.16);
+    }
+
+    .timeline{display:grid;gap:14px}
+    details.step{
+      border-radius:20px;
+      overflow:hidden;
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--borde);
+      box-shadow:0 10px 20px rgba(35,39,45,.06);
+    }
+    details.step summary{
+      list-style:none;
+      cursor:pointer;
+      padding:18px 20px;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:center;
+      font-weight:900;
+      color:var(--guinda);
+    }
+    details.step summary::-webkit-details-marker{display:none}
+    .step-body{
+      padding:0 20px 18px;
+      border-top:1px solid rgba(122,18,52,.08);
+    }
+    .step-meta{
+      color:var(--verde);
+      font-size:.84rem;
+      font-weight:900;
+      background:rgba(30,107,99,.08);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .questions{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(30,107,99,.05);
+      border:1px dashed rgba(30,107,99,.24);
+    }
+    .questions strong{color:var(--verde)}
+    .questions ul{margin:10px 0 0;padding-left:18px}
+    .questions li{margin-bottom:6px}
+
+    .note{
+      padding:16px 18px;
+      border-radius:18px;
+      background:rgba(201,163,77,.12);
+      border:1px solid rgba(201,163,77,.25);
+      color:#6d5420;
+      line-height:1.7;
+    }
+    .insight{
+      display:grid;
+      gap:16px;
+      grid-template-columns:1.2fr .8fr;
+      align-items:start;
+    }
+    .footer{padding:24px 0 50px}
+    .footer-card{
+      padding:20px 22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .small{color:var(--muted);line-height:1.7}
+    .hidden{display:none!important}
+
+    @media (max-width:980px){
+      .hero-card,.toolbar-card,.grid.cols-4,.grid.cols-3,.grid.cols-2,.insight{grid-template-columns:1fr}
+      .count{justify-content:flex-start}
+    }
+    @media (max-width:680px){
+      .hero-card{padding:22px}
+      body{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="hero container">
+    <div class="hero-card glass">
+      <div>
+        <span class="badge">Versión revisada con las 10 líneas temáticas oficiales</span>
+        <h1>Orientaciones para el fortalecimiento de la formación continua docente</h1>
+        <p class="lead">
+          Esta página está pensada para acompañar el análisis entre docentes del documento oficial.
+          Organiza el contenido en enfoques, atributos, <strong>10 líneas temáticas exactas</strong>,
+          perfiles profesionales y ruta de análisis del programa de formación, con filtros visuales y
+          preguntas detonadoras para facilitar el trabajo colegiado.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lineas">Ver las 10 líneas temáticas</a>
+          <a class="btn btn-secondary" href="#ruta">Ir a la ruta de análisis</a>
+          <button class="btn btn-secondary" id="printBtn" type="button">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+      <div class="summary-box">
+        <h3>Puntos clave del documento</h3>
+        <ul>
+          <li>La formación continua se concibe como un proceso articulado, pertinente y contextualizado.</li>
+          <li>El programa de formación integra enfoques, objetivos, líneas temáticas y acciones formativas.</li>
+          <li>Las líneas temáticas sirven de puente entre la política educativa nacional y la práctica cotidiana.</li>
+          <li>La pertinencia del programa depende del diálogo entre diagnóstico, perfiles profesionales y contexto.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="container">
+      <div class="toolbar-card">
+        <input type="search" id="searchInput" placeholder="Buscar tema, palabra clave o idea..." />
+        <select id="roleFilter">
+          <option value="all">Todas las funciones</option>
+          <option value="docente">Función docente</option>
+          <option value="tecnico">Función técnico docente</option>
+          <option value="directiva">Función directiva</option>
+          <option value="supervision">Función de supervisión</option>
+        </select>
+        <select id="typeFilter">
+          <option value="all">Todos los bloques</option>
+          <option value="enfoque">Enfoques</option>
+          <option value="atributo">Atributos</option>
+          <option value="linea">Líneas temáticas</option>
+          <option value="perfil">Perfiles</option>
+          <option value="estructura">Estructura</option>
+        </select>
+        <select id="sectionJump">
+          <option value="">Ir a sección...</option>
+          <option value="#enfoques">Enfoques</option>
+          <option value="#atributos">Atributos</option>
+          <option value="#lineas">Líneas temáticas</option>
+          <option value="#perfiles">Perfiles</option>
+          <option value="#ruta">Ruta de análisis</option>
+          <option value="#lectura-clave">Claves de lectura</option>
+        </select>
+        <div class="count"><span id="visibleCount">0</span> bloques visibles</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="enfoques">
+      <div class="section-head">
+        <h2>Enfoques y principios rectores</h2>
+        <p>El documento sustenta la política de formación docente en tres enfoques: formación situada, humanismo con igualdad sustantiva y justicia social, y equidad territorial. Estos enfoques buscan que la formación se construya desde la realidad del aula, el plantel y la comunidad.</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card filter-item" data-type="enfoque" data-role="docente tecnico directiva supervision" data-search="formación situada contexto práctica aula plantel reflexión colaboración">
+          <div class="mini-tag">Enfoque 1</div>
+          <h3>Formación situada</h3>
+          <p>Ubica la formación en la vida real del aula y del plantel. Favorece la reflexión sobre problemas auténticos, decisiones pedagógicas y mejora concreta de la práctica.</p>
+          <div class="chip-row"><span class="chip">Aula</span><span class="chip">Plantel</span><span class="chip">Práctica real</span></div>
+        </article>
+        <article class="card filter-item" data-type="enfoque" data-role="docente tecnico directiva supervision" data-search="humanismo igualdad sustantiva justicia social dignidad autonomía diálogo inclusión">
+          <div class="mini-tag">Enfoque 2</div>
+          <h3>Humanismo con igualdad sustantiva</h3>
+          <p>Concebida como práctica ética, humana y transformadora. Promueve dignidad, diálogo, cuidado e inclusión con compromiso hacia la justicia social.</p>
+          <div class="chip-row"><span class="chip">Dignidad</span><span class="chip">Diálogo</span><span class="chip">Justicia social</span></div>
+        </article>
+        <article class="card filter-item" data-type="enfoque" data-role="docente tecnico directiva supervision" data-search="equidad territorial territorio rezago prioridad contexto acceso justicia social planteles">
+          <div class="mini-tag">Enfoque 3</div>
+          <h3>Equidad territorial</h3>
+          <p>Busca que la ubicación geográfica no determine las oportunidades formativas. Prioriza recursos y acciones en contextos con mayores desventajas.</p>
+          <div class="chip-row"><span class="chip">Territorio</span><span class="chip">Prioridad</span><span class="chip">Justicia educativa</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="atributos">
+      <div class="section-head">
+        <h2>Atributos de la docencia en EMS</h2>
+        <p>La finalidad formativa del programa es fortalecer progresivamente estos atributos, que funcionan como brújula para interpretar el tipo de desarrollo profesional que se quiere impulsar.</p>
+      </div>
+      <div class="grid cols-3" id="atributosGrid"></div>
+    </section>
+
+    <section id="lineas">
+      <div class="section-head">
+        <h2>Las 10 líneas temáticas del documento</h2>
+        <p>Esta sección reproduce <strong>las diez líneas temáticas</strong> que aparecen en la Tabla 1 del documento. Se presentan con colores diferenciados para facilitar su comprensión en reuniones docentes, academias o consejos técnicos.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-view="all" type="button">Ver las 10</button>
+        <button class="tab" data-view="pedagogico" type="button">Currículo y didáctica</button>
+        <button class="tab" data-view="bienestar" type="button">Bienestar, inclusión y convivencia</button>
+        <button class="tab" data-view="comunidad" type="button">Participación y mejora del plantel</button>
+      </div>
+      <div class="grid cols-2" id="lineasGrid"></div>
+    </section>
+
+    <section id="perfiles">
+      <div class="section-head">
+        <h2>Perfiles profesionales</h2>
+        <p>El documento señala que las líneas temáticas deben dialogar con los perfiles profesionales. Así, la formación deja de ser genérica y se convierte en una respuesta situada y pertinente para cada función.</p>
+      </div>
+      <div class="grid cols-4">
+        <article class="card filter-item" data-type="perfil" data-role="docente" data-search="función docente estrategias de enseñanza ambientes favorables evaluación formativa">
+          <div class="mini-tag">Perfil</div>
+          <h3>Función docente</h3>
+          <p>Centrada en el diseño de estrategias de enseñanza, la generación de ambientes favorables y una evaluación formativa.</p>
+        </article>
+        <article class="card filter-item" data-type="perfil" data-role="tecnico" data-search="función técnico docente apoyo especializado innovación colaboración interdisciplinaria">
+          <div class="mini-tag">Perfil</div>
+          <h3>Función técnico docente</h3>
+          <p>Se relaciona con la especialización de un espacio educativo, la innovación y la colaboración interdisciplinaria.</p>
+        </article>
+        <article class="card filter-item" data-type="perfil" data-role="directiva" data-search="función directiva liderazgo cultura institucional inclusión aprendizaje">
+          <div class="mini-tag">Perfil</div>
+          <h3>Función directiva</h3>
+          <p>Implica liderazgo, construcción de cultura institucional inclusiva y gestión orientada al aprendizaje.</p>
+        </article>
+        <article class="card filter-item" data-type="perfil" data-role="supervision" data-search="función de supervisión acompañamiento garantía implementación políticas aprendizaje">
+          <div class="mini-tag">Perfil</div>
+          <h3>Función de supervisión</h3>
+          <p>Se enfoca en el acompañamiento, la garantía de implementación y el seguimiento de condiciones para el aprendizaje.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ruta">
+      <div class="section-head">
+        <h2>Ruta de análisis del programa de formación</h2>
+        <p>Esta secuencia convierte el documento en una hoja de ruta de discusión. Cada apartado incluye preguntas detonadoras para la reflexión colectiva.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section id="lectura-clave">
+      <div class="section-head">
+        <h2>Claves de lectura para la reunión docente</h2>
+        <p>Estas ideas ayudan a presentar el documento de manera clara, precisa y útil para el análisis crítico del colectivo.</p>
+      </div>
+      <div class="insight">
+        <div class="card filter-item" data-type="estructura" data-role="docente tecnico directiva supervision" data-search="programa de formación mecanismo estratégico organización articulación diagnóstico acciones formativas">
+          <h3>Idea central</h3>
+          <p>El programa de formación no se plantea como un catálogo aislado de cursos, sino como un <strong>mecanismo estratégico de organización y articulación</strong> de la oferta formativa, integrado por enfoques, objetivos, líneas temáticas y acciones flexibles y progresivas.</p>
+          <div class="chip-row">
+            <span class="chip">Diagnóstico</span>
+            <span class="chip">Objetivos</span>
+            <span class="chip">Acciones formativas</span>
+            <span class="chip">Seguimiento</span>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Pregunta sugerida para cerrar la discusión:</strong><br>
+          ¿Qué requerimos como plantel para que estas orientaciones no se queden en un marco general, sino que se traduzcan en decisiones formativas pertinentes para nuestra realidad?
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:16px">
+        <article class="card filter-item" data-type="estructura" data-role="docente tecnico directiva supervision" data-search="diagnóstico institucional brechas necesidades contexto">
+          <h3>1. Todo parte del diagnóstico</h3>
+          <p>La pertinencia del programa depende de reconocer necesidades, brechas, cambios normativos y condiciones territoriales concretas.</p>
+        </article>
+        <article class="card filter-item" data-type="estructura" data-role="docente tecnico directiva supervision" data-search="líneas temáticas perfiles profesionales pertinencia función específica">
+          <h3>2. Las líneas temáticas no bastan por sí solas</h3>
+          <p>Deben articularse con los perfiles profesionales para que la formación responda a funciones específicas y retos reales.</p>
+        </article>
+        <article class="card filter-item" data-type="estructura" data-role="docente tecnico directiva supervision" data-search="acciones formativas curso taller diplomado conferencia coherencia">
+          <h3>3. El formato también comunica</h3>
+          <p>Curso, taller, diplomado o conferencia deben elegirse con sentido pedagógico y no solo por disponibilidad administrativa.</p>
+        </article>
+        <article class="card filter-item" data-type="estructura" data-role="docente tecnico directiva supervision" data-search="evidencias de aprendizaje práctica real retroalimentación mejora">
+          <h3>4. Las evidencias deben mostrar práctica</h3>
+          <p>Su valor no está en la burocracia, sino en mostrar cómo lo aprendido se traduce en transformación de la práctica cotidiana.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-card glass">
+      <div class="small"><strong>Uso sugerido en GitHub Pages:</strong> guarda este archivo con el nombre <code>index.html</code> en la raíz del repositorio.</div>
+      <div class="small">Versión corregida y reforzada para presentación ante docentes.</div>
+    </div>
+  </footer>
+
+  <script>
+    const atributos = [
+      'Contextualiza su práctica docente',
+      'Vincula los aprendizajes del perfil de egreso con el contexto',
+      'Planea con una visión centrada en cada estudiante',
+      'Trabaja colaborativamente',
+      'Participa en comunidades de aprendizaje',
+      'Enseña contenidos con una visión transversal del proceso educativo',
+      'Decide desde la autonomía didáctica',
+      'Identifica la importancia del currículum ampliado',
+      'Se forma, capacita y actualiza continuamente'
+    ];
+
+    const lineas = [
+      {
+        titulo: 'Marco Curricular Común de la Educación Media Superior bajo los principios de la Nueva Escuela Mexicana',
+        desc: 'Promueve una formación integral, humanista, científica y tecnológica, articulada con los principios de la NEM. Enfatiza contenidos, metodologías didácticas, estrategias de enseñanza, formación socioemocional y enfoques transversales, inclusivos, de derechos humanos y perspectiva de género.',
+        bullets: ['Formación integral', 'Metodologías y estrategias de enseñanza', 'Formación socioemocional'],
+        grupo: 'pedagogico',
+        className: 'line-1',
+        search: 'marco curricular común educación media superior nueva escuela mexicana formación integral metodologías didácticas socioemocional'
+      },
+      {
+        titulo: 'Pedagogía y Didáctica',
+        desc: 'Considera la pedagogía y la didáctica como componentes esenciales e interrelacionados del acto educativo. Fortalece planeación, estilos de aprendizaje, evaluación formativa e incorporación de herramientas digitales desde una perspectiva pedagógica y didáctica.',
+        bullets: ['Planeación', 'Evaluación formativa', 'Herramientas digitales'],
+        grupo: 'pedagogico',
+        className: 'line-2',
+        search: 'pedagogía didáctica planeación estilos de aprendizaje evaluación formativa herramientas digitales'
+      },
+      {
+        titulo: 'Cultura de Paz',
+        desc: 'Promueve entornos escolares comprometidos con el respeto, la justicia social y la resolución pacífica de conflictos. Impulsa derechos humanos, diálogo, empatía, responsabilidad ciudadana, conciencia social y convivencia democrática.',
+        bullets: ['Derechos humanos', 'Empatía y diálogo', 'Resolución pacífica de conflictos'],
+        grupo: 'bienestar',
+        className: 'line-3',
+        search: 'cultura de paz respeto justicia social diálogo empatía convivencia democrática'
+      },
+      {
+        titulo: 'Vida Saludable',
+        desc: 'Contribuye al bienestar físico, emocional y mental del colectivo docente y del estudiantado. Integra autocuidado, hábitos saludables, deporte, formación artística y cultural, educación en sexualidad y género, y prevención de enfermedades crónicas y adicciones.',
+        bullets: ['Autocuidado', 'Bienestar integral', 'Prevención de adicciones'],
+        grupo: 'bienestar',
+        className: 'line-4',
+        search: 'vida saludable bienestar físico emocional mental autocuidado sexualidad género adicciones'
+      },
+      {
+        titulo: 'Perspectiva de género',
+        desc: 'Incorpora la igualdad sustantiva, la prevención de la violencia de género y la educación sexual y reproductiva. Impulsa la participación activa de las mujeres en espacios educativos, científicos y tecnológicos.',
+        bullets: ['Igualdad sustantiva', 'Prevención de violencias', 'Participación de las mujeres'],
+        grupo: 'bienestar',
+        className: 'line-5',
+        search: 'perspectiva de género igualdad sustantiva violencia de género educación sexual reproductiva mujeres'
+      },
+      {
+        titulo: 'Atención a la diversidad e inclusión',
+        desc: 'Impulsa una educación pertinente, equitativa y de calidad para todas y todos. Reconoce diversidades culturales, lingüísticas, de género, discapacidad, aprendizaje y contexto, e integra interculturalidad crítica y prácticas inclusivas.',
+        bullets: ['Interculturalidad crítica', 'Prácticas inclusivas', 'Cierre de brechas'],
+        grupo: 'bienestar',
+        className: 'line-6',
+        search: 'atención a la diversidad inclusión interculturalidad crítica discapacidad desigualdad prácticas inclusivas'
+      },
+      {
+        titulo: 'Escuelas como espacios de cuidado',
+        desc: 'Construye ambientes sanos, pacíficos y seguros desde una pedagogía del cuidado. Articula vida saludable, cultura de paz, salud mental, vida libre de adicciones, perspectiva de género, derechos humanos y sostenibilidad.',
+        bullets: ['Pedagogía del cuidado', 'Salud mental', 'Entornos seguros'],
+        grupo: 'bienestar',
+        className: 'line-7',
+        search: 'escuelas como espacios de cuidado pedagogía del cuidado salud mental derechos humanos entornos seguros'
+      },
+      {
+        titulo: 'Construcción de comunidades escolares participativas',
+        desc: 'Fortalece la corresponsabilidad y el sentido de pertenencia mediante la participación activa del personal docente, estudiantado y comunidad educativa. Favorece redes de aprendizaje y proyectos escolares artísticos, culturales, deportivos y comunitarios.',
+        bullets: ['Corresponsabilidad', 'Sentido de pertenencia', 'Participación activa'],
+        grupo: 'comunidad',
+        className: 'line-8',
+        search: 'construcción de comunidades escolares participativas corresponsabilidad sentido de pertenencia redes de aprendizaje'
+      },
+      {
+        titulo: 'Afiliación escolar',
+        desc: 'Implementa estrategias inclusivas y contextualizadas para favorecer la permanencia del estudiantado, detectar riesgo de desafiliación y fortalecer redes de apoyo entre escuelas, familias y comunidades.',
+        bullets: ['Permanencia escolar', 'Detección de riesgo', 'Redes de apoyo'],
+        grupo: 'comunidad',
+        className: 'line-9',
+        search: 'afiliación escolar permanencia desafiliación trayectorias flexibles redes de apoyo familias comunidades'
+      },
+      {
+        titulo: 'Comunidades educativas para la mejora del plantel',
+        desc: 'Impulsa colaboración estructurada entre docentes, directivos y actores educativos para decisiones compartidas, mejora continua del plantel, acompañamiento al MCCEMS, rendición de cuentas y participación real del estudiantado.',
+        bullets: ['Mejora continua', 'Trabajo colegiado', 'Acompañamiento al MCCEMS'],
+        grupo: 'comunidad',
+        className: 'line-10',
+        search: 'comunidades educativas para la mejora del plantel colaboración estructurada mejora continua rendición de cuentas mccems'
+      }
+    ];
+
+    const pasos = [
+      {
+        titulo: '1. Encuadre del programa de formación',
+        meta: 'Dar sentido general',
+        texto: 'Permite contextualizar el programa desde una perspectiva institucional y pedagógica, explicando su propósito, relevancia, enfoque y alineación con la NEM y el MCCEMS.',
+        preguntas: [
+          '¿Qué problema o reto institucional justifica este programa?',
+          '¿Cómo se alinea con la política educativa vigente?',
+          '¿Qué transformación de la práctica se espera promover?'
+        ],
+        search: 'encuadre propósito relevancia enfoque alineación NEM MCCEMS',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '2. Diagnóstico institucional',
+        meta: 'Identificar necesidades y brechas',
+        texto: 'Es la base para reconocer necesidades formativas, brechas entre funciones y habilidades, cambios normativos y condiciones territoriales que deben orientar el programa.',
+        preguntas: [
+          '¿Cuáles son las principales necesidades de formación continua?',
+          '¿Qué brechas existen entre funciones desempeñadas y habilidades requeridas?',
+          '¿Qué cambios normativos o curriculares exigen actualización?'
+        ],
+        search: 'diagnóstico institucional necesidades brechas cambios normativos territoriales',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '3. Objetivos del programa',
+        meta: 'Precisar resultados esperados',
+        texto: 'Los objetivos deben derivar del diagnóstico y expresar con claridad qué conocimientos, habilidades y resultados se espera fortalecer en la práctica educativa.',
+        preguntas: [
+          '¿Qué conocimientos o habilidades profesionales se pretende fortalecer?',
+          '¿Qué necesidades formativas justifican estos objetivos?',
+          '¿Cómo impactaría esto en el aprendizaje del estudiantado?'
+        ],
+        search: 'objetivos programa resultados habilidades aprendizaje estudiantado',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '4. Caracterización del personal docente en sus diferentes funciones',
+        meta: 'Ajustar la formación a cada figura',
+        texto: 'La oferta debe reconocer perfiles, responsabilidades y contextos institucionales y territoriales. La diferenciación recae en las acciones formativas que integran el programa.',
+        preguntas: [
+          '¿Qué características de las funciones debemos reconocer?',
+          '¿Qué factores contextuales importan para el diseño?',
+          '¿Cómo priorizar planteles en situación de desventaja?'
+        ],
+        search: 'caracterización personal docente funciones responsabilidades contextos desventaja',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '5. Organización académica del programa',
+        meta: 'Articular contenidos y trayectos',
+        texto: 'Sugiere organizar contenidos en ejes, módulos o trayectos formativos, evitando la fragmentación temática y privilegiando una lógica integral vinculada al aula, al plantel y a la comunidad.',
+        preguntas: [
+          '¿Qué ejes o trayectos ayudarían a evitar cursos sueltos?',
+          '¿Qué referentes curriculares y pedagógicos deben estar presentes?',
+          '¿Cómo conectar aprendizaje profesional y realidad del plantel?'
+        ],
+        search: 'organización académica ejes módulos trayectos lógica integral',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '6. Acciones formativas',
+        meta: 'Elegir formatos con sentido',
+        texto: 'Curso, taller, diplomado o conferencia no son formatos neutros. Deben responder al diagnóstico, a los objetivos y al nivel de profundidad requerido.',
+        preguntas: [
+          '¿Qué tipo de acción formativa conviene más en cada caso?',
+          '¿Cómo asegurar reflexión sobre la práctica e intercambio entre pares?',
+          '¿Existe conexión entre contenidos y realidad social del plantel?'
+        ],
+        search: 'acciones formativas cursos talleres diplomados conferencias reflexión pares',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '7. Modalidad y duración',
+        meta: 'Hacer viable la participación',
+        texto: 'La modalidad puede ser presencial, virtual o mixta. La duración debe guardar proporción con la profundidad de los contenidos y las condiciones reales de participación.',
+        preguntas: [
+          '¿Qué modalidad requiere el contenido?',
+          '¿Qué condiciones tecnológicas tienen los docentes?',
+          '¿Qué momentos del calendario facilitan mayor participación?'
+        ],
+        search: 'modalidad duración conectividad acceso tecnológico calendario escolar',
+        role: 'docente tecnico directiva supervision'
+      },
+      {
+        titulo: '8. Evidencias de aprendizaje',
+        meta: 'Observar transformación real',
+        texto: 'Las evidencias deben mostrar cómo los nuevos saberes se integran a la práctica cotidiana, abrir rutas de retroalimentación y fortalecer la mejora profesional.',
+        preguntas: [
+          '¿Qué evidencia demostraría que sí se alcanzaron los objetivos?',
+          '¿Esa evidencia representa una tarea real del plantel?',
+          '¿Permite observar aplicación directa con estudiantes o en trabajo colegiado?'
+        ],
+        search: 'evidencias de aprendizaje retroalimentación práctica cotidiana mejora',
+        role: 'docente tecnico directiva supervision'
+      }
+    ];
+
+    const atributosGrid = document.getElementById('atributosGrid');
+    const lineasGrid = document.getElementById('lineasGrid');
+    const timeline = document.getElementById('timeline');
+
+    atributos.forEach((texto, idx) => {
+      const card = document.createElement('article');
+      card.className = 'card filter-item';
+      card.dataset.type = 'atributo';
+      card.dataset.role = 'docente tecnico directiva supervision';
+      card.dataset.search = texto.toLowerCase();
+      card.innerHTML = `
+        <div class="attr-number">${idx + 1}</div>
+        <h3>${texto}</h3>
+        <p>Este atributo orienta la formación hacia una práctica más contextualizada, colaborativa y articulada con los fines de la EMS.</p>
+      `;
+      atributosGrid.appendChild(card);
+    });
+
+    function renderLineas(view = 'all'){
+      lineasGrid.innerHTML = '';
+      lineas
+        .filter(item => view === 'all' ? true : item.grupo === view)
+        .forEach((item, i) => {
+          const card = document.createElement('article');
+          card.className = `card line-card ${item.className} filter-item`;
+          card.dataset.type = 'linea';
+          card.dataset.role = 'docente tecnico directiva supervision';
+          card.dataset.search = `${item.titulo.toLowerCase()} ${item.search}`;
+          card.innerHTML = `
+            <div class="mini-tag">Línea temática ${lineas.findIndex(x => x.titulo === item.titulo) + 1}</div>
+            <h3>${item.titulo}</h3>
+            <p>${item.desc}</p>
+            <ul class="line-bullets">
+              ${item.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          `;
+          lineasGrid.appendChild(card);
+        });
+      applyFilters();
+    }
+
+    pasos.forEach((paso, idx) => {
+      const item = document.createElement('details');
+      item.className = 'step filter-item';
+      if(idx === 0) item.open = true;
+      item.dataset.type = 'estructura';
+      item.dataset.role = paso.role;
+      item.dataset.search = `${paso.titulo.toLowerCase()} ${paso.search}`;
+      item.innerHTML = `
+        <summary>
+          <span>${paso.titulo}</span>
+          <span class="step-meta">${paso.meta}</span>
+        </summary>
+        <div class="step-body">
+          <p>${paso.texto}</p>
+          <div class="questions">
+            <strong>Preguntas detonadoras</strong>
+            <ul>${paso.preguntas.map(q => `<li>${q}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+      timeline.appendChild(item);
+    });
+
+    renderLineas();
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        renderLineas(btn.dataset.view);
+      });
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('sectionJump').addEventListener('change', e => {
+      if(e.target.value) location.hash = e.target.value;
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const roleFilter = document.getElementById('roleFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const visibleCount = document.getElementById('visibleCount');
+
+    function applyFilters(){
+      const term = searchInput.value.trim().toLowerCase();
+      const role = roleFilter.value;
+      const type = typeFilter.value;
+      const items = [...document.querySelectorAll('.filter-item')];
+      let visible = 0;
+
+      items.forEach(item => {
+        const matchesSearch = !term || (item.dataset.search || '').includes(term) || (item.textContent || '').toLowerCase().includes(term);
+        const matchesRole = role === 'all' || (item.dataset.role || '').split(' ').includes(role);
+        const matchesType = type === 'all' || item.dataset.type === type;
+        const show = matchesSearch && matchesRole && matchesType;
+        item.classList.toggle('hidden', !show);
+        if(show) visible += 1;
+      });
+      visibleCount.textContent = visible;
+    }
+
+    [searchInput, roleFilter, typeFilter].forEach(el => el.addEventListener('input', applyFilters));
+    [roleFilter, typeFilter].forEach(el => el.addEventListener('change', applyFilters));
+    applyFilters();
+  </script>
+</body>
+</html>
